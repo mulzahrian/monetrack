@@ -11,9 +11,7 @@ Pencatat keuangan bulanan (React + Tailwind, atomic design).
 3. Tunggu tab Actions selesai, lalu buka URL Pages.
 
 ## Data
-Disimpan sebagai JSON di localStorage tiap browser, tidak otomatis sinkron antar HP.
-Gunakan Ekspor/Impor JSON. Impor **mengganti** data, bukan menggabungkan.
-Jangan commit file data ke repo publik.
+Disimpan di Firebase Firestore. Isi `src/firebaseConfig.js`, lalu tempel `firestore.rules` di Firebase Console (ganti email di Console, jangan di repo publik).
 
 ## Aturan hitung
 - Pengeluaran kategori = nilai terbesar antara anggaran dan total rincian.

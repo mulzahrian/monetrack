@@ -4,7 +4,7 @@ import {List} from '../molecules'
 import {rp,shift} from '../../utils/format'
 export default function ExpensePanel({db,data,month,date,add,remove,addItem,removeItem}){
   const previous=db.categories.filter(c=>c.month===shift(month,-1))
-  return <div className="space-y-4"><Card title="Tambah kategori">
+  return <div className="space-y-4"><Card title="Tambah kategori" subtitle="Susun anggaran per kebutuhan" icon="plus">
     <EntryForm onSubmit={v=>add('categories',{...v,month,items:[]})} fields={[
       {name:'name',label:'Nama kategori',options:['Makan','Transportasi','Tagihan','Belanja rumah']},
       {name:'budget',label:'Anggaran (opsional)',type:'money',optional:true}]}/>
