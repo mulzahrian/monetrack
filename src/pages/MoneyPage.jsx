@@ -27,14 +27,14 @@ export default function MoneyPage(){
       if(confirm('Isi file akan digabungkan ke data bersama. Lanjutkan?'))money.importData(d)
     }catch{alert('File bukan data Monetrack yang valid.')}}
   const spent=data.income?Math.min(100,data.expense/data.income*100):data.expense?100:0
-  const header=<header className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-ink via-[#18335d] to-teal p-5 text-white shadow-xl shadow-ink/15 sm:p-7">
+  const header=<header className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-navy via-ink to-green p-5 text-white shadow-xl shadow-ink/15 sm:p-7">
     <div className="relative flex items-center justify-between"><div className="flex items-center gap-3"><img src={logo} alt="Monetrack" className="h-14 w-auto max-w-[170px] object-contain object-left"/><p className="hidden text-xs font-medium text-mint/80 sm:block">Keuangan keluarga lebih terarah</p></div>
       <div className="flex items-center"><button className="h-10 w-10" aria-label="Bulan sebelumnya" onClick={()=>setMonth(shift(month,-1))}>‹</button>
       <span className="w-32 text-center text-sm font-semibold">{monthLabel(month)}</span>
       <button className="h-10 w-10" aria-label="Bulan berikutnya" onClick={()=>setMonth(shift(month,1))}>›</button></div></div>
-    <p className="relative mt-8 text-sm text-cyan-100/75">Sisa bulan ini</p><p className="relative text-3xl font-extrabold tracking-tight sm:text-5xl">{rp(data.rest)}</p>
+    <p className="relative mt-8 text-sm text-mint/80">Sisa bulan ini</p><p className="relative text-3xl font-extrabold tracking-tight sm:text-5xl">{rp(data.rest)}</p>
     <div className="relative mt-6 flex h-3 overflow-hidden rounded-full bg-white/15">{(data.income>0||data.expense>0)&&<><div className="bg-coral" style={{width:spent+'%'}}/><div className="flex-1 bg-gradient-to-r from-gold to-amber-300"/></>}</div>
-    <div className="relative mt-2 flex justify-between gap-2 text-xs text-cyan-100/75"><span>{Math.round(spent)}% terpakai atau dianggarkan</span><span>{rp(data.income)} masuk</span></div></header>
+    <div className="relative mt-2 flex justify-between gap-2 text-xs text-mint/80"><span>{Math.round(spent)}% terpakai atau dianggarkan</span><span>{rp(data.income)} masuk</span></div></header>
   return <AppLayout header={header} tabs={TABS} tab={tab} onTab={setTab}>
     {tab==='Ringkasan'&&<><div className="grid gap-3 sm:grid-cols-3"><Stat label="Pemasukan" value={data.income} tone="text-teal" icon="arrow-down" hint="Bulan ini"/><Stat label="Pengeluaran" value={data.expense} tone="text-coral" icon="arrow-up" hint="Anggaran + rincian"/><Stat label="Saldo tabungan" value={saving.balance} icon="target" hint="Sampai bulan ini"/></div>
       <Card title="Aktivitas cepat" subtitle="Kelola cadangan data Monetrack" icon="sparkles"><p className="mb-4 text-sm leading-6 text-slate-600">Data tersinkron lewat Firebase. Ekspor JSON secara berkala sebagai cadangan pribadi.</p>
