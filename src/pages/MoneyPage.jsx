@@ -21,7 +21,7 @@ export default function MoneyPage(){
   if(!money.ready)return <LoginPage message="Menyinkronkan data keuangan..." loading/>
   const data=summary(db,month),saving=savings(db,month)
   const date=today().startsWith(month)?today():month+'-01'
-  const props={...money,data,month,date,saving}
+  const props={...money,data,month,date,saving,onMonthChange:setMonth}
   const importFile=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return
     try{const d=JSON.parse(await file.text());if(!isValid(d))throw 0
       if(confirm('Isi file akan digabungkan ke data bersama. Lanjutkan?'))money.importData(d)

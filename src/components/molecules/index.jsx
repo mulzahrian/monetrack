@@ -10,12 +10,13 @@ export const Bars=({data,color='bg-teal'})=>{const max=Math.max(1,...data.map(d=
   return data.length?<div className="space-y-4">{data.map(d=><div key={d.label}><div className="flex justify-between gap-2 text-sm"><span className="font-semibold">{d.label}</span><b className="tabular-nums">{rp(d.value)}</b></div>
     <div className="mt-2 h-3 rounded-full bg-slate-100"><div className={`h-full rounded-full ${color}`} style={{width:d.value/max*100+'%'}}/></div></div>)}</div>:<p className="text-sm text-slate-500">Belum ada data.</p>}
 const COLORS=['#22C55E','#F97316','#FBBF24','#4ADE80','#A7F3D0','#D9F99D','#1E293B','#64748B']
-export const Donut=({data})=>{const total=data.reduce((t,d)=>t+d.value,0);let at=0
+export const Donut=({data,hollow=true})=>{const total=data.reduce((t,d)=>t+d.value,0);let at=0
   if(!total)return <p className="text-sm text-slate-500">Belum ada pengeluaran.</p>
   const stops=data.map((d,i)=>`${COLORS[i%8]} ${at}% ${at+=d.value/total*100}%`)
   return <div className="flex flex-col items-center gap-6 sm:flex-row">
-    <div className="relative grid h-48 w-48 shrink-0 place-items-center rounded-full" style={{background:`conic-gradient(${stops})`}}><div className="absolute inset-3 grid place-items-center rounded-full bg-white"><div className="text-center"><p className="text-xs font-semibold text-slate-400">Total</p><p className="mt-1 text-sm font-extrabold">{rp(total)}</p></div></div></div>
+    <div className="relative grid h-48 w-48 shrink-0 place-items-center rounded-full" style={{background:`conic-gradient(${stops})`}}>{hollow&&<div className="absolute inset-3 grid place-items-center rounded-full bg-white"><div className="text-center"><p className="text-xs font-semibold text-secondary">Total</p><p className="mt-1 text-sm font-extrabold">{rp(total)}</p></div></div>}</div>
     <ul className="w-full space-y-3 text-sm">{data.map((d,i)=><li key={d.label} className="flex items-center gap-2"><i className="h-3 w-3 shrink-0 rounded-full" style={{background:COLORS[i%8]}}/><span className="min-w-0 flex-1 truncate">{d.label}</span><b className="tabular-nums">{Math.round(d.value/total*100)}%</b><span className="w-28 text-right text-xs text-slate-500 tabular-nums">{rp(d.value)}</span></li>)}</ul></div>}
+export const PieChart=({data})=><Donut data={data} hollow={false}/>
 
 export const TrendChart=({data})=>{
   const width=760,height=250,left=42,right=18,top=18,bottom=42,chartW=width-left-right,chartH=height-top-bottom
