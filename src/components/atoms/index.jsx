@@ -20,9 +20,11 @@ export const Icon=({name,size=18,className=''})=><svg aria-hidden="true" classNa
 
 export const GoogleIcon=({size=18})=><svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24"><path fill="#4285F4" d="M21.35 12.27c0-.72-.06-1.24-.2-1.78H12v3.38h5.36a4.58 4.58 0 0 1-1.99 3.02v2.5h3.22c1.89-1.74 2.76-4.3 2.76-7.12Z"/><path fill="#34A853" d="M12 21.96c2.7 0 4.97-.89 6.63-2.57l-3.22-2.5c-.89.6-2.02 1.02-3.41 1.02-2.62 0-4.84-1.77-5.64-4.15H3.03v2.58A10 10 0 0 0 12 21.96Z"/><path fill="#FBBC05" d="M6.36 13.76A6.03 6.03 0 0 1 6.03 12c0-.61.11-1.21.33-1.76V7.66H3.03A10 10 0 0 0 2 12c0 1.61.39 3.13 1.03 4.34l3.33-2.58Z"/><path fill="#EA4335" d="M12 6.09c1.56 0 2.96.54 4.07 1.6l3.02-3.02C16.96 2.95 14.7 2.04 12 2.04a10 10 0 0 0-8.97 5.62l3.33 2.58C7.16 7.86 9.38 6.09 12 6.09Z"/></svg>
 
+export const Spinner=({size=18})=><svg aria-hidden="true" className="animate-spin" width={size} height={size} viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" strokeOpacity=".25" strokeWidth="3"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/></svg>
+
 export const Button=({variant='primary',className='',icon,...p})=>{
   const v={primary:'bg-ink text-white hover:bg-teal',ghost:'bg-white border border-border hover:border-ink',danger:'text-coral hover:bg-orange/10'}
-  return <button type="button" className={`inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal ${v[variant]} ${className}`} {...p}>{icon&&<Icon name={icon} size={16}/>} {p.children}</button>
+  return <button type="button" className={`inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal disabled:cursor-wait disabled:opacity-70 ${v[variant]} ${className}`} {...p}>{icon&&<Icon name={icon} size={16}/>} {p.children}</button>
 }
 export const Input=({label,...p})=><label className="block min-w-0 flex-1 text-xs font-semibold text-secondary">{label}
   <input className="mt-1 h-11 w-full rounded-xl border border-border bg-paper px-3 text-base font-normal text-charcoal transition focus:border-teal focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal/20" {...p}/></label>

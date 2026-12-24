@@ -18,7 +18,7 @@ export default function MoneyPage(){
   const money=useMoney(),{db}=money
   const [tab,setTab]=useState(TABS[0]),[month,setMonth]=useState(today().slice(0,7))
   if(money.error)return <LoginPage message={money.error==='permission-denied'?'Akun ini tidak diizinkan. Cek email di Security Rules.':'Gagal memuat data: '+money.error} action={logout} label="Keluar"/>
-  if(!money.ready)return <LoginPage message="Memuat data..."/>
+  if(!money.ready)return <LoginPage message="Menyinkronkan data keuangan..." loading/>
   const data=summary(db,month),saving=savings(db,month)
   const date=today().startsWith(month)?today():month+'-01'
   const props={...money,data,month,date,saving}
